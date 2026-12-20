@@ -141,10 +141,10 @@
       margin-bottom: 1.75rem;
       font-family: var(--mono); font-size: 0.8rem; color: #b4b0a2;
     }
-    .hero-status li { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .hero-status li { display: inline-flex; align-items: flex-start; gap: 0.55rem; }
     .hero-status strong { color: var(--paper); font-weight: 600; }
     .status-dot {
-      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 0.45em;
       background: #8fc4a6; box-shadow: 0 0 0 3px rgba(143,196,166,0.18);
     }
     .status-dot.pending { background: transparent; border: 1.5px solid #c9a65a; box-shadow: none; }
@@ -679,15 +679,15 @@
         <p class="desc">A native iPhone app is being built now. It isn't available to download yet, and there's no release date.</p>
         <ul class="install-steps">
           <li>
-            <span class="step-num">·</span>
+            <span class="step-num" aria-hidden="true">•</span>
             Runs fully on your phone, with the same no-cloud approach as the desktop app
           </li>
           <li>
-            <span class="step-num">·</span>
+            <span class="step-num" aria-hidden="true">•</span>
             Planned to sync with the desktop app directly over your home network, with no third-party servers
           </li>
           <li>
-            <span class="step-num">·</span>
+            <span class="step-num" aria-hidden="true">•</span>
             Until it's ready, use the desktop app, or self-host and add Havoro to your phone's home screen from the browser
           </li>
         </ul>
