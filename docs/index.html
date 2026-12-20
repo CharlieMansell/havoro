@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Havoro: personal finance that stays personal</title>
-  <meta name="description" content="A self-hosted personal finance tracker. Import bank transactions, set budgets, and track your net worth without connecting your bank or sharing data with anyone.">
+  <meta name="description" content="A private personal finance desktop app for Windows and Linux, with an iPhone app in development. Import bank transactions, set budgets, and track your net worth without connecting your bank or sharing data with anyone.">
   <meta property="og:title" content="Havoro: personal finance that stays personal">
   <meta property="og:description" content="Track every dollar without sharing a single one. Runs on your hardware. No bank logins. No subscriptions. Free and open source.">
   <meta property="og:image" content="https://charliemansell.github.io/havoro/images/dashboard.png">
@@ -135,6 +135,19 @@
       transition: border-color 0.15s, color 0.15s;
     }
     .btn-outline:hover { border-color: #8fc4a6; color: var(--paper); }
+    .hero-status {
+      list-style: none;
+      display: flex; flex-wrap: wrap; row-gap: 0.5rem; column-gap: 1.75rem;
+      margin-bottom: 1.75rem;
+      font-family: var(--mono); font-size: 0.8rem; color: #b4b0a2;
+    }
+    .hero-status li { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .hero-status strong { color: var(--paper); font-weight: 600; }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      background: #8fc4a6; box-shadow: 0 0 0 3px rgba(143,196,166,0.18);
+    }
+    .status-dot.pending { background: transparent; border: 1.5px solid #c9a65a; box-shadow: none; }
     .hero-trust {
       display: flex; flex-wrap: wrap; row-gap: 0.5rem; column-gap: 1.5rem;
       margin-bottom: 3rem;
@@ -288,6 +301,9 @@
       letter-spacing: 0.02em; color: var(--green);
       margin-bottom: 1rem;
     }
+    .install-badge.pending { color: #7a5f1f; }
+    .btn-outline-light { border-color: var(--line); color: var(--ink-soft); }
+    .btn-outline-light:hover { border-color: var(--green); color: var(--green-deep); }
     .install-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.6rem; }
     .install-card .desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
     .install-steps {
@@ -351,6 +367,7 @@
     .footer-copy { color: #6f6c5e; font-size: 0.76rem; font-family: var(--mono); }
 
     /* ── UTILS ───────────────────────────────────────────── */
+    .tag.pending { background: #f5ecd6; color: #7a5f1f; }
     .tag {
       font-family: var(--mono);
       display: inline-block; padding: 0.15rem 0.5rem;
@@ -397,6 +414,10 @@
       <a href="https://github.com/charliemansell/havoro/releases/latest" class="btn-primary" id="hero-download">Download for Windows / Linux</a>
       <a href="guide.html" class="btn-outline">See the user guide</a>
     </div>
+    <ul class="hero-status" aria-label="Where Havoro runs">
+      <li><span class="status-dot" aria-hidden="true"></span><span><strong>Desktop app</strong> available now for Windows and Linux</span></li>
+      <li><span class="status-dot pending" aria-hidden="true"></span><span><strong>iPhone app</strong> in development</span></li>
+    </ul>
     <div class="hero-trust">
       <span>No bank connections</span>
       <span>No subscription</span>
@@ -451,7 +472,7 @@
 
     <div class="founder-note">
       <p>I looked for a budgeting app for months. Every option I found was either $10-15 a month (to help me save money, which never made sense) or free but so complicated I gave up before finishing the setup wizard. Havoro is the app I wished existed. It doesn't have a subscription, a bank login to hand over, or a bloated onboarding flow. Just track what comes in, what goes out, and what's left.</p>
-      <p class="founder-sig">CHARLIE MANSELL, CREATOR OF HAVORO</p>
+      <p class="founder-sig"><a href="https://me.cmdevelop.com" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-underline-offset:3px;">CHARLIE MANSELL</a>, CREATOR OF HAVORO</p>
     </div>
   </div>
 </section>
@@ -577,7 +598,7 @@
       <div class="feature-card">
         <span class="num">08</span>
         <h3>iPhone app</h3>
-        <p>A native iPhone app is in development, syncing with the desktop app directly over your home network. No cloud, no server to run. <span class="tag">Coming soon</span></p>
+        <p>A native iPhone app is in development, syncing with the desktop app directly over your home network. No cloud, no server to run. <span class="tag pending">In development</span></p>
       </div>
 
       <div class="feature-card">
@@ -622,6 +643,7 @@
   <div class="section-inner">
     <div class="section-label">GET STARTED</div>
     <h2 class="section-title">Get Havoro</h2>
+    <p class="section-sub" style="margin-bottom:0.75rem;">The desktop app for Windows and Linux is available now. The iPhone app is still being built.</p>
     <p class="section-sub">Once you're in, the <a href="guide.html" style="color:var(--green-deep); font-weight:600;">User Guide</a> shows how to set it up for the way you bank: credit card daily driver, debit-only, bills-account system, or shared finances.</p>
     <div class="install-grid">
 
@@ -649,6 +671,27 @@
           &nbsp;·&nbsp;
           <a href="https://github.com/charliemansell/havoro/releases/latest" id="linux-download">Linux (.AppImage)</a>
         </p>
+      </div>
+
+      <div class="install-card pending">
+        <span class="install-badge pending">IPHONE APP · IN DEVELOPMENT</span>
+        <h3>iPhone</h3>
+        <p class="desc">A native iPhone app is being built now. It isn't available to download yet, and there's no release date.</p>
+        <ul class="install-steps">
+          <li>
+            <span class="step-num">·</span>
+            Runs fully on your phone, with the same no-cloud approach as the desktop app
+          </li>
+          <li>
+            <span class="step-num">·</span>
+            Planned to sync with the desktop app directly over your home network, with no third-party servers
+          </li>
+          <li>
+            <span class="step-num">·</span>
+            Until it's ready, use the desktop app, or self-host and add Havoro to your phone's home screen from the browser
+          </li>
+        </ul>
+        <a href="https://github.com/charliemansell/havoro/blob/main/docs/SYNC-DESIGN.md" class="btn-outline btn-outline-light" style="width:100%;justify-content:center;">Read the sync design</a>
       </div>
 
     </div>
@@ -702,6 +745,7 @@
       <a href="https://github.com/charliemansell/havoro/blob/main/CONTRIBUTING.md">Contribute</a>
       <a href="privacy.html">Privacy</a>
       <a href="https://buymeacoffee.com/charliemansell">Support</a>
+      <a href="https://me.cmdevelop.com" target="_blank" rel="noopener">Made by Charlie Mansell</a>
     </div>
     <span class="footer-copy">MIT LICENSE · BUILT FOR PRIVACY</span>
   </div>
