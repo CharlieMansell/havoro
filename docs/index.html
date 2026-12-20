@@ -243,11 +243,12 @@
     /* ── FEATURES ─────────────────────────────────────────── */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
       gap: 0; margin-top: 2.5rem;
       border-top: 1px solid var(--line);
       border-left: 1px solid var(--line);
     }
+    @media (min-width: 560px) and (max-width: 1000px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .feature-card {
       border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
@@ -302,8 +303,6 @@
       margin-bottom: 1rem;
     }
     .install-badge.pending { color: #7a5f1f; }
-    .btn-outline-light { border-color: var(--line); color: var(--ink-soft); }
-    .btn-outline-light:hover { border-color: var(--green); color: var(--green-deep); }
     .install-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.6rem; }
     .install-card .desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
     .install-steps {
@@ -367,7 +366,6 @@
     .footer-copy { color: #6f6c5e; font-size: 0.76rem; font-family: var(--mono); }
 
     /* ── UTILS ───────────────────────────────────────────── */
-    .tag.pending { background: #f5ecd6; color: #7a5f1f; }
     .tag {
       font-family: var(--mono);
       display: inline-block; padding: 0.15rem 0.5rem;
@@ -597,12 +595,6 @@
 
       <div class="feature-card">
         <span class="num">08</span>
-        <h3>iPhone app</h3>
-        <p>A native iPhone app is in development, syncing with the desktop app directly over your home network. No cloud, no server to run. <span class="tag pending">In development</span></p>
-      </div>
-
-      <div class="feature-card">
-        <span class="num">09</span>
         <h3>Backups</h3>
         <p>Back up with one click from Settings any time, or restore from a backup file just as easily. The last 30 days are kept automatically.</p>
       </div>
@@ -691,7 +683,6 @@
             Until it's ready, use the desktop app, or self-host and add Havoro to your phone's home screen from the browser
           </li>
         </ul>
-        <a href="https://github.com/charliemansell/havoro/blob/main/docs/SYNC-DESIGN.md" class="btn-outline btn-outline-light" style="width:100%;justify-content:center;">Read the sync design</a>
       </div>
 
     </div>
